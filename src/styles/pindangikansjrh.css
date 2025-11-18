@@ -1,0 +1,285 @@
+/* =============== GLOBAL =============== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: #ffffff;
+  color: #444;
+}
+
+/* =============== NAVBAR =============== */
+.navbar {
+  width: 100%;
+  background: #8b5a2b;
+  padding: 14px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar .logo img {
+  height: 42px;
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+.navbar ul li a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.navbar ul li a:hover,
+.navbar ul li a.active {
+  color: #ffd28c;
+}
+
+/* =============== HERO SECTION =============== */
+.hero-bg {
+  padding: 130px 0 110px;
+  position: relative;
+}
+
+.hero-bg .overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.container {
+  width: 85%;
+  max-width: 1200px;
+  margin: auto;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 30px;
+  position: relative;
+}
+
+.back-btn {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #c96b2c;
+  border: none;
+  color: #fff;
+  padding: 10px 13px;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+  font-size: 16px;
+}
+
+.hero-title-box {
+  background: #ffd28c;
+  padding: 10px 45px;
+  border-radius: 30px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.25);
+}
+
+.hero-title-box h1 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #b3482a;
+}
+
+.hero-subtitle {
+  font-size: 12px;
+  color: #a24f28;
+  text-align: center;
+}
+
+/* konten isi */
+.top-content {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+/* kartu penjelasan kiri */
+.text-card {
+  width: 55%;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 28px 32px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.16);
+}
+
+.text-card h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #c63;
+  margin-bottom: 16px;
+}
+
+.text-card p {
+  font-size: 14px;
+  line-height: 1.7;
+  text-align: justify;
+  margin-bottom: 10px;
+}
+
+/* gambar video miring kanan */
+.video-card {
+  width: 35%;
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 50px;
+}
+
+.video-frame {
+  width: 100%;
+  background: #fff;
+  padding: 12px;
+  border-radius: 10px;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.3);
+  transform: rotate(9deg);
+  position: relative;
+}
+
+.video-frame img {
+  width: 100%;
+  border-radius: 8px;
+}
+
+.play-btn {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  background: #ffb400;
+  color: #fff;
+  font-size: 26px;
+  padding: 11px 18px;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* =============== SECTION 2 =============== */
+.section2 {
+  padding: 110px 0 80px;
+  position: relative;
+}
+
+.section2::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.55);
+  z-index: 1;
+}
+
+.section2 .container {
+  position: relative;
+  z-index: 2;
+}
+
+.second-content {
+  display: flex;
+  gap: 40px;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 35px 40px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+  align-items: flex-start;
+}
+
+.left-box {
+  width: 30%;
+}
+
+.left-box h3 {
+  color: #b3482a;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.right-text {
+  width: 70%;
+}
+
+.right-text p {
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 10px;
+}
+
+/* slider dots */
+.slider-dots {
+  margin-top: 14px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.slider-dots .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #dfdfdf;
+}
+
+.slider-dots .dot.active {
+  background: #ffb400;
+}
+
+/* FOOTER */
+.footer {
+  background: #8b5a2b;
+  padding: 16px 0;
+  text-align: center;
+  color: #fff;
+  font-size: 13px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .top-content {
+    flex-direction: column;
+  }
+
+  .text-card,
+  .video-card {
+    width: 100%;
+  }
+
+  .video-card {
+    justify-content: center;
+    margin-top: 24px;
+  }
+
+  .second-content {
+    flex-direction: column;
+  }
+
+  .left-box,
+  .right-text {
+    width: 100%;
+  }
+
+  .hero-bg {
+    padding: 110px 0 90px;
+  }
+}

@@ -1,0 +1,908 @@
+/* ===== RESET DASAR ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #7a5025;
+  color: #333;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 60px;
+  background: linear-gradient(90deg, #7a5025 0%, #a37a4c 100%);
+  height: 80px;
+  position: relative;
+  z-index: 100;
+}
+
+.navbar-logo img {
+  height: 60px;
+}
+
+.navbar-menu {
+  display: flex;
+  gap: 40px;
+  list-style: none;
+}
+
+.navbar-menu a {
+  text-decoration: none;
+  color: #f7f1e3;
+  font-size: 18px;
+  font-weight: 400;
+  transition: 0.3s;
+  position: relative;
+}
+
+.navbar-menu a.active {
+  font-weight: 700;
+}
+
+.navbar-menu a.active::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: #f7b42c;
+}
+
+.navbar-menu a:hover {
+  color: #ffffff;
+}
+
+/* ===== HERO SECTION ===== */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  background-image: url('latar5.png');
+  background-repeat: no-repeat;
+  background-size: 100% auto;
+  background-position: top center;
+  width: 100vw;
+  min-height: 800px;
+  padding: 120px 80px 100px;
+  color: #fff;
+  overflow: visible;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  bottom: -40px;
+  left: 0;
+  width: 100%;
+  height: 160px;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'><path fill='%23ffffff' d='M0,192 C320,300 1120,100 1440,224 L1440,320 L0,320 Z'></path></svg>");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: bottom;
+  z-index: 2;
+}
+
+/* ===== HERO CONTENT ===== */
+.hero-content {
+  max-width: 600px;
+  color: #fff;
+  z-index: 3;
+  position: relative;
+}
+
+.hero-content h1 {
+  font-size: 64px;
+  line-height: 1.1;
+  font-weight: 700;
+  margin-bottom: 30px;
+}
+
+.hero-content span {
+  color: #fff;
+  position: relative;
+  display: inline-block;
+  font-size: 68px;
+}
+
+.hero-content span::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 12px;
+  background: #f7b42c;
+  bottom: 8px;
+  left: 0;
+  z-index: -1;
+  border-radius: 6px;
+}
+
+.hero-content p {
+  font-size: 20px;
+  margin-top: 25px;
+  color: #f1e7d5;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.btn-eksplorasi {
+  display: inline-block;
+  margin-top: 40px;
+  background-color: #f7b42c;
+  color: #fff;
+  font-weight: 600;
+  padding: 16px 40px;
+  border-radius: 30px;
+  text-decoration: none;
+  transition: 0.3s;
+  font-size: 18px;
+  box-shadow: 0 4px 15px rgba(247, 180, 44, 0.3);
+  border: none;
+  cursor: pointer;
+}
+
+.btn-eksplorasi:hover {
+  background-color: #e0a020;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(247, 180, 44, 0.4);
+}
+
+/* ===== HERO IMAGE - GAMBAR MANGKUK SANGAT BESAR ===== */
+.hero-image {
+  position: absolute;
+  right: -120px;
+  bottom: -50px;
+  z-index: 3;
+  transform: translateY(0);
+  animation: floatMangkuk 8s ease-in-out infinite;
+}
+
+.hero-image img {
+  width: 900px;
+  height: auto;
+  filter: 
+    drop-shadow(0 30px 50px rgba(0, 0, 0, 0.5))
+    drop-shadow(0 0 40px rgba(247, 180, 44, 0.3));
+  transform: rotate(-8deg) scale(1);
+  transition: all 0.5s ease;
+  animation: 
+    rotateMangkuk 25s linear infinite,
+    glowMangkuk 4s ease-in-out infinite alternate;
+}
+
+/* Animasi mengambang halus */
+@keyframes floatMangkuk {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-20px) rotate(1deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(-1deg);
+  }
+  75% {
+    transform: translateY(-15px) rotate(0.5deg);
+  }
+}
+
+/* Animasi rotasi sangat halus */
+@keyframes rotateMangkuk {
+  0% {
+    transform: rotate(-8deg) scale(1);
+  }
+  25% {
+    transform: rotate(-6deg) scale(1.03);
+  }
+  50% {
+    transform: rotate(-8deg) scale(1);
+  }
+  75% {
+    transform: rotate(-10deg) scale(1.03);
+  }
+  100% {
+    transform: rotate(-8deg) scale(1);
+  }
+}
+
+/* Animasi glow efek */
+@keyframes glowMangkuk {
+  0% {
+    filter: 
+      drop-shadow(0 30px 50px rgba(0, 0, 0, 0.5))
+      drop-shadow(0 0 30px rgba(247, 180, 44, 0.2));
+  }
+  100% {
+    filter: 
+      drop-shadow(0 30px 50px rgba(0, 0, 0, 0.5))
+      drop-shadow(0 0 50px rgba(247, 180, 44, 0.4));
+  }
+}
+
+/* Efek hover tambahan untuk mangkuk */
+.hero-image:hover img {
+  animation: 
+    floatMangkuk 4s ease-in-out infinite,
+    rotateMangkuk 15s linear infinite,
+    glowMangkuk 2s ease-in-out infinite alternate;
+  transform: rotate(-5deg) scale(1.08);
+}
+
+/* ===== SECTION: MENGAPA KULINER PALEMBANG ISTIMEWA ===== */
+.why-section {
+  text-align: center;
+  padding: 100px 60px 90px;
+  background-color: #fff;
+  color: #5a1c12;
+  position: relative;
+  z-index: 1;
+}
+
+.why-section h2 {
+  font-size: 36px;
+  font-weight: 700;
+  color: #a1221d;
+  margin-bottom: 60px;
+  position: relative;
+  display: inline-block;
+}
+
+.why-section h2::after {
+  content: "";
+  position: absolute;
+  width: 80px;
+  height: 4px;
+  background: #f7b42c;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 2px;
+}
+
+.why-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.why-card {
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+  padding: 40px 25px 30px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid #f0f0f0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 400px;
+  justify-content: flex-start;
+}
+
+.why-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+.why-card img {
+  width: 190px;
+  height: 190px;
+  object-fit: contain;
+  object-position: center;
+  margin-bottom: 25px;
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+  transition: transform 0.3s ease;
+  filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.15));
+}
+
+.why-card:hover img {
+  transform: scale(1.08);
+}
+
+.why-card h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #a1221d;
+  margin-bottom: 15px;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.why-card p {
+  font-size: 14px;
+  color: #555;
+  line-height: 1.6;
+  text-align: center;
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== SECTION: SEJARAH KULINER PALEMBANG ===== */
+.history-section {
+  text-align: center;
+  padding: 100px 60px;
+  background: linear-gradient(135deg, #7a5025 0%, #a37a4c 100%);
+  color: #fff;
+  position: relative;
+}
+
+.history-section h2 {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 60px;
+  position: relative;
+  display: inline-block;
+}
+
+.history-section h2::after {
+  content: "";
+  position: absolute;
+  width: 80px;
+  height: 4px;
+  background: #f7b42c;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 2px;
+}
+
+.history-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.history-card {
+  background-color: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  color: #000;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.history-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+.history-img {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+}
+
+.history-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.history-card:hover .history-img img {
+  transform: scale(1.05);
+}
+
+.play-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60px;
+  height: 60px;
+  background: rgba(247, 180, 44, 0.9);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.play-button:hover {
+  background: rgba(247, 180, 44, 1);
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+.history-content {
+  padding: 25px;
+  text-align: left;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.history-content h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #a1221d;
+  margin-bottom: 15px;
+}
+
+.history-content p {
+  font-size: 14px;
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  flex-grow: 1;
+}
+
+.btn-history-container {
+  display: flex;
+  justify-content: center;
+  margin-top: auto;
+}
+
+.btn-history {
+  display: inline-block;
+  background-color: #f7b42c;
+  color: #fff;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 25px;
+  text-decoration: none;
+  transition: 0.3s ease;
+  font-size: 14px;
+  text-align: center;
+}
+
+.btn-history:hover {
+  background-color: #e0a020;
+  transform: translateY(-2px);
+}
+
+/* ===== SECTION: RESEP MAKANAN KHAS PALEMBANG ===== */
+.resep-section {
+  text-align: center;
+  padding: 100px 60px;
+  background-color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+.resep-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('ampera.png');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  opacity: 0.1;
+  z-index: 1;
+}
+
+.resep-section h2 {
+  font-size: 36px;
+  font-weight: 700;
+  color: #a1221d;
+  margin-bottom: 60px;
+  position: relative;
+  display: inline-block;
+  z-index: 2;
+}
+
+.resep-section h2::after {
+  content: "";
+  position: absolute;
+  width: 80px;
+  height: 4px;
+  background: #f7b42c;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 2px;
+  z-index: 2;
+}
+
+.resep-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.resep-card {
+  border: 2px solid #a1221d;
+  border-radius: 20px;
+  background-color: rgba(255, 255, 255, 0.95);
+  padding: 40px 20px 30px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(5px);
+}
+
+.resep-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: #a1221d;
+  z-index: 1;
+}
+
+.resep-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(161, 34, 29, 0.2);
+  background-color: rgba(255, 255, 255, 0.98);
+}
+
+.resep-card img {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-bottom: 20px;
+  border: 3px solid #f7b42c;
+  position: relative;
+  z-index: 2;
+}
+
+.resep-card h3 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #a1221d;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+  position: relative;
+  z-index: 2;
+}
+
+.resep-card p {
+  font-size: 15px;
+  color: #555;
+  margin-bottom: 25px;
+  line-height: 1.6;
+  position: relative;
+  z-index: 2;
+}
+
+.btn-resep {
+  display: inline-block;
+  background-color: #f7b42c;
+  color: #fff;
+  font-weight: 600;
+  padding: 12px 25px;
+  border-radius: 25px;
+  text-decoration: none;
+  transition: 0.3s ease;
+  font-size: 15px;
+  position: relative;
+  z-index: 2;
+}
+
+.btn-resep:hover {
+  background-color: #e0a020;
+  transform: translateY(-2px);
+}
+
+/* ===== SECTION: REKOMENDASI TEMPAT KULINER ===== */
+.rekom-section {
+  background-color: #fff;
+  position: relative;
+  text-align: left;
+  padding: 100px 60px;
+  overflow: hidden;
+}
+
+.rekom-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('ampera.png');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  opacity: 0.08;
+  z-index: 1;
+}
+
+.rekom-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 80px;
+  max-width: 1200px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.92);
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  position: relative;
+  z-index: 2;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.rekom-img {
+  background: linear-gradient(135deg, rgba(122, 80, 37, 0.9) 0%, rgba(163, 122, 76, 0.9) 100%);
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.rekom-img img {
+  width: 300px;
+  border-radius: 12px;
+  display: block;
+}
+
+.rekom-text {
+  max-width: 500px;
+  color: #4b1a12;
+  position: relative;
+  z-index: 2;
+}
+
+.rekom-text h2 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #a1221d;
+  margin-bottom: 20px;
+  line-height: 1.3;
+}
+
+.rekom-text p {
+  font-size: 16px;
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+.btn-rekom {
+  display: inline-block;
+  background-color: #f7b42c;
+  color: #fff;
+  font-weight: 600;
+  padding: 14px 30px;
+  border-radius: 25px;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+  font-size: 16px;
+  box-shadow: 0 4px 15px rgba(247, 180, 44, 0.3);
+  position: relative;
+  z-index: 2;
+}
+
+.btn-rekom:hover {
+  background-color: #e0a020;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(247, 180, 44, 0.4);
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  background: linear-gradient(90deg, #7a5025 0%, #a37a4c 100%);
+  color: #fff;
+  text-align: center;
+  padding: 25px 0;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 1200px) {
+  .hero-image {
+    right: -80px;
+  }
+  
+  .hero-image img {
+    width: 750px;
+  }
+  
+  .why-cards,
+  .history-cards,
+  .resep-cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+  }
+  
+  .rekom-container {
+    gap: 50px;
+  }
+}
+
+@media (max-width: 992px) {
+  .navbar {
+    padding: 10px 30px;
+  }
+  
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 100px 40px 120px;
+    min-height: 700px;
+  }
+  
+  .hero-content {
+    max-width: 100%;
+    margin-bottom: 40px;
+  }
+  
+  .hero-content h1 {
+    font-size: 48px;
+  }
+  
+  .hero-content span {
+    font-size: 52px;
+  }
+  
+  .hero-image {
+    position: relative;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+    animation: none;
+  }
+
+  .hero-image img {
+    width: 550px;
+    animation: 
+      floatMangkuk 6s ease-in-out infinite,
+      rotateMangkuk 20s linear infinite,
+      glowMangkuk 4s ease-in-out infinite alternate;
+  }
+  
+  .why-cards,
+  .history-cards,
+  .resep-cards {
+    grid-template-columns: 1fr;
+    max-width: 500px;
+  }
+  
+  .rekom-container {
+    flex-direction: column;
+    text-align: center;
+    gap: 40px;
+  }
+
+  .rekom-img img {
+    width: 250px;
+  }
+  
+  .resep-section::before,
+  .rekom-section::before {
+    background-size: contain;
+    opacity: 0.05;
+  }
+  
+  .resep-card {
+    backdrop-filter: blur(3px);
+  }
+  
+  .rekom-container {
+    backdrop-filter: blur(5px);
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    height: auto;
+    padding: 15px 20px;
+    gap: 15px;
+  }
+  
+  .navbar-menu {
+    gap: 25px;
+  }
+  
+  .hero {
+    padding: 80px 20px 100px;
+    min-height: 600px;
+  }
+  
+  .hero-content h1 {
+    font-size: 36px;
+  }
+  
+  .hero-content span {
+    font-size: 40px;
+  }
+  
+  .hero-content p {
+    font-size: 18px;
+  }
+  
+  .hero-image img {
+    width: 400px;
+  }
+  
+  .why-section,
+  .history-section,
+  .resep-section,
+  .rekom-section {
+    padding: 80px 30px;
+  }
+  
+  .rekom-container {
+    padding: 30px 20px;
+  }
+  
+  .rekom-img img {
+    width: 200px;
+  }
+}
+
+@media (max-width: 576px) {
+  .navbar-menu {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .hero-content h1 {
+    font-size: 32px;
+  }
+  
+  .hero-content span {
+    font-size: 36px;
+  }
+  
+  .hero-image img {
+    width: 320px;
+  }
+  
+  .why-section h2,
+  .history-section h2,
+  .resep-section h2 {
+    font-size: 28px;
+  }
+  
+  .btn-eksplorasi,
+  .btn-history,
+  .btn-resep,
+  .btn-rekom {
+    padding: 12px 25px;
+    font-size: 14px;
+  }
+  
+  .rekom-text h2 {
+    font-size: 24px;
+  }
+  
+  .resep-section::before,
+  .rekom-section::before {
+    background-size: cover;
+    opacity: 0.03;
+}
+}

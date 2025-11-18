@@ -1,0 +1,220 @@
+/* --- Variabel Warna Dasar --- */
+:root {
+    --color-primary: #7a5025;
+    --color-secondary: #7a5025;
+    --color-text-dark: #333;
+    --color-text-light: #fff;
+    --color-bg-light: #f9f9f9;
+    --color-grid-bg-parent: #f9f9f9;
+}
+
+/* --- Reset Dasar --- */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: var(--color-text-dark);
+    background-color: var(--color-bg-light);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ---------------------------------------------------------------------- */
+/* NAVBAR */
+/* ---------------------------------------------------------------------- */
+
+.navbar-container {
+    background-color: var(--color-primary);
+}
+
+.navbar-menu {
+    display: flex;
+    background-color: var(--color-primary);
+    min-height: 70px;
+    padding: 0 5%;
+    justify-content: flex-start;
+}
+
+.navbar-logo {
+    padding: 5px 20px;
+    display: flex;
+    align-items: center;
+}
+
+.navbar-logo img {
+    height: 70px;
+}
+
+.nav-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+    justify-content: center;
+}
+
+.nav-item a {
+    color: white;
+    padding: 25px 20px;
+    display: block;
+    position: relative;
+}
+
+.nav-item.active a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 3px;
+    background-color: var(--color-secondary);
+}
+
+/* ---------------------------------------------------------------------- */
+/* SECTION GALERI */
+/* ---------------------------------------------------------------------- */
+
+.kuliner-galeri {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 5%;
+    text-align: left;
+    background-color: var(--color-grid-bg-parent);
+}
+
+/* Judul */
+.galeri-header-container {
+    display: flex;
+    align-items: flex-end;
+    margin-bottom: 30px;
+    gap: 20px;
+}
+
+.galeri-title {
+    width: 35%;
+}
+
+.galeri-title h2 {
+    font-size: 2.5em;
+    font-weight: bold;
+    margin: 0;
+}
+
+.galeri-description {
+    width: 65%;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.galeri-description .vertical-line {
+    height: 40px;
+    width: 4px;
+    background-color: var(--color-secondary);
+    border-radius: 2px;
+}
+
+.galeri-description p {
+    font-size: 1.1em;
+    color: #666;
+    margin: 0;
+}
+
+/* Filter */
+.kuliner-filter {
+    margin: 40px 0 25px 0;
+    display: flex;
+    gap: 30px;
+}
+
+.filter-item {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #999;
+    padding-bottom: 6px;
+    cursor: pointer;
+    position: relative;
+}
+
+.filter-item.active {
+    color: var(--color-text-dark);
+}
+
+.filter-item.active::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--color-secondary);
+}
+
+/* Grid */
+.kuliner-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+/* Card (sudah fix tulisan muncul) */
+.kuliner-card {
+    display: flex;
+    flex-direction: column;
+    background-color: #ffffff;
+    color: #7a5025;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.kuliner-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+}
+
+.kuliner-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.kuliner-card h3 {
+    padding: 15px 10px;
+    margin: 0;
+    font-size: 1.25em;
+    text-align: center;
+    font-weight: bold;
+    background: #fff;
+    color: #7a5025;
+}
+
+/* ---------------------------------------------------------------------- */
+/* FOOTER – FIX GARIS BAWAH */
+/* ---------------------------------------------------------------------- */
+
+.footer-section {
+    background-color: var(--color-secondary);
+    color: var(--color-text-dark);
+    padding: 15px;
+    text-align: center;
+    font-size: 0.9em;
+
+    /* FIX GARIS PUTIH PANJANG */
+    margin-top: 20px;        /* dulunya 50px */
+    border-top: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+}

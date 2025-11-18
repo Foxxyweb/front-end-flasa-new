@@ -1,0 +1,230 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: #fffdf8;
+  color: #333;
+  scroll-behavior: smooth;
+}
+
+/* Header */
+.navbar {
+  background-color: #9c6d2b;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 40px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar .logo img {
+  height: 45px;
+}
+
+.navbar nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 25px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.navbar nav a:hover {
+  color: #f4d19d;
+}
+
+.navbar nav a.active {
+  border-bottom: 2px solid white;
+  padding-bottom: 3px;
+}
+
+/* Section Judul */
+.judul {
+  text-align: center;
+  background: url('img/burgo-bg.png') center/cover no-repeat;
+  position: relative;
+  color: white;
+  padding: 100px 20px 80px;
+  overflow: hidden;
+}
+
+.judul::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(0, 0, 0, 0.45);
+}
+
+.judul-box {
+  position: relative;
+  z-index: 2;
+  animation: fadeDown 1.2s ease;
+}
+
+.judul-box h2 {
+  background-color: #e9c47f;
+  display: inline-block;
+  padding: 8px 20px;
+  border-radius: 8px;
+  color: #333;
+  font-size: 26px;
+}
+
+.judul-box p {
+  margin-top: 8px;
+  font-style: italic;
+  font-size: 15px;
+  color: #f6f6f6;
+}
+
+/* Konten */
+.konten {
+  padding: 60px 10%;
+}
+
+.konten-atas {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 40px;
+  margin-bottom: 60px;
+}
+
+.konten-atas .teks {
+  flex: 1.2;
+  background-color: rgba(255,255,255,0.9);
+  padding: 20px 25px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  backdrop-filter: blur(3px);
+}
+
+.konten-atas h3 {
+  color: #8a3f15;
+}
+
+.konten-atas .gambar {
+  position: relative;
+  flex: 0.9;
+  transform: rotate(3deg);
+}
+
+.konten-atas .gambar img {
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+  transition: transform 0.4s ease;
+}
+
+.konten-atas .gambar:hover img {
+  transform: scale(1.03);
+}
+
+/* Tombol Play */
+.play-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #e9c47f;
+  color: white;
+  font-size: 26px;
+  border-radius: 50%;
+  width: 70px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+  animation: pulse 2s infinite;
+}
+
+/* Konten Bawah */
+.konten-bawah {
+  background: url('img/burgo-bg2.png') center/cover no-repeat;
+  position: relative;
+  padding: 80px 0;
+}
+
+.konten-bawah::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.konten-bawah .card {
+  position: relative;
+  z-index: 2;
+  background: rgba(255,255,255,0.9);
+  width: 70%;
+  margin: auto;
+  border-radius: 10px;
+  padding: 30px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  backdrop-filter: blur(3px);
+  transition: transform 0.4s ease;
+}
+
+.konten-bawah .card:hover {
+  transform: translateY(-5px);
+}
+
+.konten-bawah h3 {
+  color: #8a3f15;
+  margin-bottom: 15px;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 15px;
+  background-color: #9c6d2b;
+  color: white;
+  font-size: 14px;
+}
+
+/* Animasi */
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(233, 196, 127, 0.6); }
+  50% { box-shadow: 0 0 0 15px rgba(233, 196, 127, 0); }
+}
+
+/* Scroll animation */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 1s ease;
+}
+
+.fade-in.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .konten-atas {
+    flex-direction: column;
+  }
+
+  .konten-atas .gambar {
+    transform: rotate(0);
+  }
+
+  .konten-bawah .card {
+    width: 90%;
+  }
+}
+
